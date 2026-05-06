@@ -1,7 +1,7 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="UTF-8">
   <title>Camera Demo</title>
 
   <style>
@@ -10,8 +10,7 @@
       padding: 20px;
     }
 
-    video,
-    img {
+    video {
       width: 100%;
       max-width: 500px;
       background: black;
@@ -20,7 +19,6 @@
 
     button {
       margin-top: 12px;
-      margin-right: 8px;
       padding: 10px 16px;
     }
   </style>
@@ -39,25 +37,38 @@
 
   <br>
 
-  <button id="startBtn">
+  <button onclick="startCamera()">
     Start Camera
   </button>
 
-  <button id="stopBtn">
+  <button onclick="stopCamera()">
     Stop Camera
   </button>
 
-  <button id="photoBtn">
-    Take Photo
-  </button>
+  <script>
+    const video = document.getElementById('video');
 
-  <canvas id="canvas" hidden></canvas>
+    let stream = null;
 
-  <h3>Photo</h3>
+    async function startCamera() {
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: true,
+          audio: false
+        });
 
-  <img id="photo" />
+        video.srcObject = stream;
+      } catch (e) {
+        console.error(e);
+        alert(e.message);
+      }
+    }
 
-  <script src="script.js"></script>
+    function stopCamera() {
+      stream?.getTracks().forEach(track => track.stop());
+      video.srcObject = null;
+    }
+  </script>
 
 </body>
 </html>
